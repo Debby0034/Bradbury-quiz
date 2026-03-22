@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<title>GenLayer Quiz</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: #111827;
+  padding: 25px;
+  border-radius: 12px;
+  width: 450px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #374151;
+  color: white;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #4b5563;
+}
+
+.correct {
+  background: #22c55e !important;
+}
+
+.wrong {
+  background: #ef4444 !important;
+}
+
+#next-btn {
+  background: #3b82f6;
+  display: none;
+}
+
+#explanation {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2 id="question">What is the main purpose of the GenLayer Bradbury Testnet?</h2>
+  <div id="answers"><button>A. To launch NFTs</button><button>B. To test AI-driven blockchain consensus with real LLMs</button><button>C. To replace validators</button><button>D. To mine cryptocurrency</button></div>
+  <p id="explanation"></p>
+  <button id="next-btn" style="display: none;">Next</button>
+</div>
+
+<script>
+let questions = [
+  {
+    question: "What is the main purpose of the GenLayer Bradbury Testnet?",
+    answers: ["A. To launch NFTs","B. To test AI-driven blockchain consensus with real LLMs","C. To replace validators","D. To mine cryptocurrency"],
+    correct: 1,
+    explanation: "Bradbury is the phase where AI directly participates in consensus using real LLM inference."
+  },
+  {
+    question: "What makes the Bradbury Testnet different from Asimov?",
+    answers: ["A. It removes AI","B. It focuses only on wallets","C. It introduces active AI reasoning in validation","D. It stops smart contracts"],
+    correct: 2,
+    explanation: "Bradbury moves from infrastructure testing to active AI-driven validation."
+  },
+  {
+    question: "In Bradbury, what new ability do validators have?",
+    answers: ["A. Mining tokens","B. Choosing and configuring LLMs","C. Removing transactions","D. Writing only code"],
+    correct: 1,
+    explanation: "Validators can select and optimize AI models for consensus."
+  },
+  {
+    question: "What nickname is given to the Bradbury Testnet environment?",
+    answers: ["A. Crypto Lab","B. Scholar’s Gym","C. AI Hub","D. Code Arena"],
+    correct: 1,
+    explanation: "It’s described as a research environment for experimentation."
+  },
+  {
+    question: "What major event was launched alongside Bradbury Testnet?",
+    answers: ["A. NFT drop","B. Bradbury Builders Hackathon","C. Token sale","D. Exchange listing"],
+    correct: 1,
+    explanation: "A hackathon encouraging developers to build intelligent contracts."
+  },
+  {
+    question: "What is Model Routing in Bradbury?",
+    answers: ["A. Sending tokens between wallets","B. Switching between AI models based on task complexity","C. Routing internet traffic","D. Mining process"],
+    correct: 1,
+    explanation: "Validators can switch between lightweight and advanced models."
+  },
+  {
+    question: "What is one key goal of the Bradbury phase?",
+    answers: ["A. Eliminate AI","B. Test real AI workloads in a production-like environment","C. Stop smart contracts","D. Focus only on UI"],
+    correct: 1,
+    explanation: "Bradbury simulates real-world AI contract execution."
+  },
+  {
+    question: "What consensus mechanism does GenLayer use in Bradbury?",
+    answers: ["A. Proof of Work","B. Proof of Authority","C. Optimistic Democracy","D. Proof of Burn"],
+    correct: 2,
+    explanation: "AI-assisted consensus system continues in Bradbury."
+  },
+  {
+    question: "What new concept does Bradbury introduce for developers’ earnings?",
+    answers: ["A. One-time rewards","B. No rewards","C. Recurring revenue from deployed contracts","D. Fixed salary"],
+    correct: 2,
+    explanation: "Developers can earn ongoing fees from their contracts."
+  },
+  {
+    question: "What type of tasks can intelligent contracts handle in Bradbury?",
+    answers: ["A. Only math calculations","B. Subjective tasks like dispute resolution","C. Only data storage","D. Only payments"],
+    correct: 1,
+    explanation: "AI enables handling complex, real-world decisions."
+  }
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const nextBtn = document.getElementById("next-btn");
+const explanationEl = document.getElementById("explanation");
+
+function showQuestion() {
+  answersEl.innerHTML = "";
+  explanationEl.innerText = "";
+  nextBtn.style.display = "none";
+
+  let q = questions[current];
+  questionEl.innerText = q.question;
+
+  q.answers.forEach((ans, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = ans;
+
+    btn.onclick = () => {
+      if (index === q.correct) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      explanationEl.innerText = q.explanation;
+
+      Array.from(answersEl.children).forEach(b => b.disabled = true);
+      nextBtn.style.display = "block";
+    };
+
+    answersEl.appendChild(btn);
+  });
+}
+
+nextBtn.onclick = () => {
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+};
+
+function showResult() {
+  let percentage = Math.round((score / questions.length) * 100);
+  let status = percentage >= 50 ? "PASS ✅" : "FAIL ❌";
+
+  document.querySelector(".container").innerHTML = `
+    <h2>Quiz Completed</h2>
+    <p>You scored ${score} / ${questions.length}</p>
+    <p>Percentage: ${percentage}%</p>
+    <h3>${status}</h3>
+    <button onclick="location.reload()">Restart</button>
+  `;
+}
+
+showQuestion();
+</script>
+
+
+</body></html>
